@@ -85,3 +85,7 @@ dist/
 # ===============================
 node_modules/
 .cache/
+
+# Archivos comprimidos de modelos (exceden el límite de GitHub)
+*.rar
+*.7z

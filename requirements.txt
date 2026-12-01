@@ -1,14 +1,28 @@
-opencv-python==4.9.0.80
-mediapipe==0.10.9
+# Núcleo (paquete AI/src/senas): instalar después con `pip install -e AI`
 numpy==1.26.4
 pandas==2.2.2
-scipy==1.11.4
-scikit-learn==1.4.2
-joblib==1.4.2
-firebase-admin==6.5.0
-tqdm==4.66.4
+
+# Visión (captura e inferencia)
+opencv-python==4.9.0.80
+mediapipe==0.10.9
 protobuf==3.20.3
+
+# Línea base experimental (Random Forest) y scripts heredados
+scikit-learn==1.4.2
+scipy==1.11.4
+joblib==1.4.2
+imbalanced-learn           # sin instalar en este entorno; versión sin fijar; solo recolectar_entrenar_automatico.py (heredado)
+tqdm==4.66.4
 matplotlib==3.8.4
 seaborn==0.13.2
+
+# Integraciones
+firebase-admin==6.5.0
+flask==3.1.3
+flask-cors==6.0.2
+pyserial                   # sin instalar en este entorno; versión sin fijar
+colorama==0.4.6            # solo prediccion_esp32.py (heredado)
 pyttsx3==2.90
 
+# Pruebas
+pytest==8.3.4
