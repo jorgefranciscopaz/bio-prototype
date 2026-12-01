@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "senas"
+version = "0.2.0"
+description = "Reconocimiento de lengua de señas: núcleo (features, red neuronal NumPy), captura e integraciones."
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+markers = ["slow: pruebas que leen el dataset real (se omiten si no existe)"]
