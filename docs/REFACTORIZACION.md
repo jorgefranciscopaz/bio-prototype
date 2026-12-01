@@ -79,7 +79,15 @@ En los datos migrados, `timestamp_ms` es el **inicio de la sesión** (los format
 
 ## Resultados (mismo protocolo: leave-one-user-out, 15 usuarios, 24 letras)
 
-RESULTADOS_PENDIENTES
+| Modelo | Features | Media | Peor usuario | Mejor usuario | Macro-F1 | Referencia auditoría |
+|---|---|---|---|---|---|---|
+| RF 150 árboles | crudo | 0,712 | 0,429 | 0,912 | 0,704 | 0,710 |
+| RF 150 árboles | normalizado | 0,827 | 0,521 | 0,957 | 0,820 | 0,826 |
+| MLP 63→128→64→24 | crudo | 0,830 | 0,490 | 0,967 | 0,827 | — |
+| **MLP 63→128→64→24** | **normalizado** | **0,844** | 0,500 | **0,976** | **0,837** | — |
+
+Informes: `AI/reports/evaluacion_20261201_004258.json` (RF) y `evaluacion_20261201_011910.json` (MLP). Una sola semilla (42).
+Lectura: el nuevo pipeline reproduce la línea base de la auditoría (±0,003). La red manual normalizada supera a RF en media, macro-F1 y mejor usuario. En el peor usuario (0,500) queda ligeramente por debajo de RF (0,521), así que la generalización a usuarios atípicos sigue siendo el principal límite. Falta repetir con 3 semillas (§8.3 de la auditoría) antes de afirmar diferencias menores de unos 2 puntos.
 
 ## Pruebas
 

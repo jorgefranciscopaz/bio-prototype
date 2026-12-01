@@ -1,0 +1,99 @@
+{
+  "created_at": "2026-12-01T00:43:06",
+  "dataset": {
+    "samples": 97100,
+    "features": 63,
+    "users": 15,
+    "sessions": 15,
+    "fingerprint": "a21d4f91691f86ca9c9ee833431a287d1b6089e26d971a2c884ce4a0c2dd5c2e"
+  },
+  "duplicates_1e-3": 0.0,
+  "results": [
+    {
+      "model": "mlp",
+      "feature_version": "hand-norm-v1",
+      "params": {
+        "hidden": [
+          128,
+          64
+        ],
+        "dropout": 0.2,
+        "weight_decay": 0.0001,
+        "optimizer": "adam",
+        "lr": 0.001,
+        "batch_size": 128,
+        "max_epochs": 100,
+        "patience": 10,
+        "seed": 42
+      },
+      "protocol": "leave-one-user-out",
+      "mean_accuracy": 0.843619162640902,
+      "std_accuracy": 0.12936606416206892,
+      "min_accuracy": 0.5004166666666666,
+      "max_accuracy": 0.9756944444444444,
+      "worst_group": "DanielScott",
+      "per_group": {
+        "DanielScott": 0.5004166666666666,
+        "JorgeCasa": 0.9292424242424242,
+        "JorgePaz": 0.9156944444444445,
+        "JorgeRivera": 0.9756944444444444,
+        "KarlaBueso": 0.9058333333333334,
+        "LaylaPereira": 0.7833333333333333,
+        "LuisAguilar": 0.7924242424242425,
+        "MariCasa": 0.8995652173913044,
+        "MariaRivera": 0.8866666666666667,
+        "MariaSauceda": 0.9541666666666667,
+        "Osmil": 0.9001388888888889,
+        "SamuealCruz": 0.6029166666666667,
+        "Valery": 0.8820833333333333,
+        "WilliamCole": 0.78375,
+        "mmmmm": 0.9423611111111111
+      },
+      "pooled_macro_f1": 0.8366401471581207,
+      "seconds": 1030.3465651000151
+    },
+    {
+      "model": "mlp",
+      "feature_version": "hand-raw-v1",
+      "params": {
+        "hidden": [
+          128,
+          64
+        ],
+        "dropout": 0.2,
+        "weight_decay": 0.0001,
+        "optimizer": "adam",
+        "lr": 0.001,
+        "batch_size": 128,
+        "max_epochs": 100,
+        "patience": 10,
+        "seed": 42
+      },
+      "protocol": "leave-one-user-out",
+      "mean_accuracy": 0.8297767530376227,
+      "std_accuracy": 0.13430956502778799,
+      "min_accuracy": 0.4897222222222222,
+      "max_accuracy": 0.9673611111111111,
+      "worst_group": "DanielScott",
+      "per_group": {
+        "DanielScott": 0.4897222222222222,
+        "JorgeCasa": 0.9248484848484848,
+        "JorgePaz": 0.9148611111111111,
+        "JorgeRivera": 0.9673611111111111,
+        "KarlaBueso": 0.91125,
+        "LaylaPereira": 0.8055555555555556,
+        "LuisAguilar": 0.7875757575757576,
+        "MariCasa": 0.8047826086956522,
+        "MariaRivera": 0.88375,
+        "MariaSauceda": 0.9401388888888889,
+        "Osmil": 0.8922222222222222,
+        "SamuealCruz": 0.5627777777777778,
+        "Valery": 0.8525,
+        "WilliamCole": 0.7595833333333334,
+        "mmmmm": 0.9497222222222222
+      },
+      "pooled_macro_f1": 0.8265319750194079,
+      "seconds": 1133.1007948000333
+    }
+  ]
+}
