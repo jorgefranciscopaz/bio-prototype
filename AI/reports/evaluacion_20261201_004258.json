@@ -1,0 +1,79 @@
+{
+  "created_at": "2026-12-01T00:36:18",
+  "dataset": {
+    "samples": 97100,
+    "features": 63,
+    "users": 15,
+    "sessions": 15,
+    "fingerprint": "a21d4f91691f86ca9c9ee833431a287d1b6089e26d971a2c884ce4a0c2dd5c2e"
+  },
+  "duplicates_1e-3": 0.0,
+  "results": [
+    {
+      "model": "rf",
+      "feature_version": "hand-raw-v1",
+      "params": {
+        "n_estimators": 150,
+        "seed": 42
+      },
+      "protocol": "leave-one-user-out",
+      "mean_accuracy": 0.7119493119601815,
+      "std_accuracy": 0.13765737042621268,
+      "min_accuracy": 0.4290277777777778,
+      "max_accuracy": 0.9123611111111111,
+      "worst_group": "DanielScott",
+      "per_group": {
+        "DanielScott": 0.4290277777777778,
+        "JorgeCasa": 0.838939393939394,
+        "JorgePaz": 0.72625,
+        "JorgeRivera": 0.9123611111111111,
+        "KarlaBueso": 0.8041666666666667,
+        "LaylaPereira": 0.6133333333333333,
+        "LuisAguilar": 0.6045454545454545,
+        "MariCasa": 0.7347826086956522,
+        "MariaRivera": 0.8291666666666667,
+        "MariaSauceda": 0.7104166666666667,
+        "Osmil": 0.8544444444444445,
+        "SamuealCruz": 0.6594444444444445,
+        "Valery": 0.6777777777777778,
+        "WilliamCole": 0.45555555555555555,
+        "mmmmm": 0.8290277777777778
+      },
+      "pooled_macro_f1": 0.7042081659972075,
+      "seconds": 201.40030850004405
+    },
+    {
+      "model": "rf",
+      "feature_version": "hand-norm-v1",
+      "params": {
+        "n_estimators": 150,
+        "seed": 42
+      },
+      "protocol": "leave-one-user-out",
+      "mean_accuracy": 0.8273017859756989,
+      "std_accuracy": 0.12995372736882424,
+      "min_accuracy": 0.5209722222222222,
+      "max_accuracy": 0.9570833333333333,
+      "worst_group": "DanielScott",
+      "per_group": {
+        "DanielScott": 0.5209722222222222,
+        "JorgeCasa": 0.936969696969697,
+        "JorgePaz": 0.945,
+        "JorgeRivera": 0.9570833333333333,
+        "KarlaBueso": 0.91375,
+        "LaylaPereira": 0.7283333333333334,
+        "LuisAguilar": 0.7207575757575757,
+        "MariCasa": 0.8765217391304347,
+        "MariaRivera": 0.8770833333333333,
+        "MariaSauceda": 0.9143055555555556,
+        "Osmil": 0.9113888888888889,
+        "SamuealCruz": 0.5898611111111111,
+        "Valery": 0.8466666666666667,
+        "WilliamCole": 0.7588888888888888,
+        "mmmmm": 0.9119444444444444
+      },
+      "pooled_macro_f1": 0.8203801976420874,
+      "seconds": 197.85204050003085
+    }
+  ]
+}
