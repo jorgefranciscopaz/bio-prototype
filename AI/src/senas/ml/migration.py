@@ -115,3 +115,40 @@ def migrate_flat_dir(folder: Path, user: str, report: MigrationReport) -> pd.Dat
     if not parts:
         raise DatasetError(f"{folder}: sin filas válidas")
     return pd.concat(parts, ignore_index=True)
+
+
+def migrate_sequence_dir(folder: Path, user: str, report: MigrationReport) -> pd.DataFrame:
+    """Carpeta de secuencias sin cabecera (6480 valores + etiqueta) -> esquema de secuencias.
+
+    Los archivos con otra dimensión (p. ej. ``meses/``: 45 x 126, versión anterior sin
+    torso ni contexto) se rechazan con DatasetError: no se rellenan.
+    """
+    from senas.domain.features import SEQUENCE_DIMS, SEQ_RAW_V1
+    from senas.ml.datasets import SEQUENCE_COLUMNS
+
+    dim = SEQUENCE_DIMS[SEQ_RAW_V1]
+    parts = []
+    for csv in sorted(folder.glob("*.csv")):
+        df = pd.read_csv(csv, header=None, dtype={dim: str}, low_memory=False)
+        if df.shape[1] != dim + 1:
+            raise DatasetError(f"{csv.name}: {df.shape[1] - 1} features por secuencia (se esperaban {dim})")
+        labels = df.iloc[:, -1].to_numpy(str)
+        values = df.iloc[:, :-1].apply(pd.to_numeric, errors="coerce").to_numpy(np.float32)
+        report.rows_in += len(df)
+        keep = np.isfinite(values).all(axis=1)
+        report.reject("valores no finitos", (~keep).sum())
+        dup = pd.DataFrame(values).duplicated().to_numpy() & keep
+        report.reject("duplicado exacto", dup.sum())
+        keep &= ~dup
+        report.rows_out += int(keep.sum())
+        if not keep.any():
+            continue
+        out = pd.DataFrame(values[keep], columns=SEQUENCE_COLUMNS[4:])
+        out.insert(0, "timestamp_ms", int(csv.stat().st_mtime * 1000))
+        out.insert(0, "session_id", f"{user}_{folder.name}")
+        out.insert(0, "user_id", user)
+        out.insert(0, "label", labels[keep])
+        parts.append(out)
+    if not parts:
+        raise DatasetError(f"{folder}: sin secuencias válidas")
+    return pd.concat(parts, ignore_index=True)

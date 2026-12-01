@@ -21,8 +21,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from senas.config import get_paths  # noqa: E402
 from senas.domain.errors import DatasetError  # noqa: E402
-from senas.ml.datasets import STATIC_COLUMNS, fingerprint  # noqa: E402
-from senas.ml.migration import MigrationReport, migrate_flat_dir, migrate_session_dir  # noqa: E402
+from senas.ml.datasets import SEQUENCE_COLUMNS, STATIC_COLUMNS, fingerprint  # noqa: E402
+from senas.ml.migration import (MigrationReport, migrate_flat_dir, migrate_sequence_dir,  # noqa: E402
+                                 migrate_session_dir)
 
 log = logging.getLogger("migrar")
 
@@ -76,6 +77,34 @@ def main(argv=None) -> int:
             continue
         report = MigrationReport(source=folder)
         write(migrate_flat_dir(src, user, report), f"{user}_{folder}", report)
+        reports.append(asdict(report))
+
+    # Secuencias dinámicas -> data/dynamic/
+    seq_dir = paths.dynamic_data
+    seq_dir.mkdir(parents=True, exist_ok=True)
+    for folder in ("dias", "dinamicos", "meses"):
+        src = paths.legacy_data / folder
+        if not src.exists():
+            continue
+        report = MigrationReport(source=folder)
+        target = seq_dir / f"desconocido_{folder}.csv"
+        try:
+            df = migrate_sequence_dir(src, "desconocido", report)
+        except DatasetError as exc:
+            log.warning("Cuarentena: %s", exc)
+            (seq_dir / "_cuarentena").mkdir(exist_ok=True)
+            (seq_dir / "_cuarentena" / f"{folder}.txt").write_text(
+                f"Origen: {src}\nMotivo: {exc}\nEl original se conserva sin cambios.\n", encoding="utf-8")
+            report.rejected["carpeta en cuarentena"] = -1
+            reports.append(asdict(report))
+            continue
+        if target.exists() and not args.sobrescribir:
+            log.info("Ya existe %s (usa --sobrescribir)", target.name)
+        else:
+            assert list(df.columns) == SEQUENCE_COLUMNS
+            df.to_csv(target, index=False, float_format="%.7g")
+            written.append(target)
+            log.info("%-32s %6d secuencias  rechazadas=%s", target.name, report.rows_out, report.rejected or "-")
         reports.append(asdict(report))
 
     summary = {"archivos": [p.name for p in written], "fingerprint": fingerprint(written) if written else None,

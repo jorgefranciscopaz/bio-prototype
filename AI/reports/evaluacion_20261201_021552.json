@@ -1,0 +1,53 @@
+{
+  "created_at": "2026-12-01T02:15:30",
+  "dataset": {
+    "samples": 238,
+    "features": 6480,
+    "users": 1,
+    "sessions": 2,
+    "fingerprint": "9ee94a08ff35b766cf7abd70c7feb9dd1e36da72a52f1fc9613014090c2735c9"
+  },
+  "duplicates_1e-3": 0.0,
+  "results": [
+    {
+      "model": "mlp",
+      "feature_version": "seq-raw-v1",
+      "params": {
+        "hidden": [
+          128,
+          64
+        ],
+        "dropout": 0.2,
+        "weight_decay": 0.0001,
+        "optimizer": "adam",
+        "lr": 0.001,
+        "batch_size": 128,
+        "max_epochs": 100,
+        "patience": 10,
+        "seed": 42
+      },
+      "protocol": "stratified-5-fold (sin separación por usuario: optimista)",
+      "mean_accuracy": 0.8952865077374341,
+      "std_accuracy": 0.02346813107476433,
+      "min_accuracy": 0.8604651162790697,
+      "max_accuracy": 0.9285714285714286,
+      "pooled_macro_f1": 0.8946694474891407,
+      "seconds": 10.355445599998347
+    },
+    {
+      "model": "rf",
+      "feature_version": "seq-raw-v1",
+      "params": {
+        "n_estimators": 500,
+        "seed": 42
+      },
+      "protocol": "stratified-5-fold (sin separación por usuario: optimista)",
+      "mean_accuracy": 0.9328586034908464,
+      "std_accuracy": 0.03767568006398121,
+      "min_accuracy": 0.864406779661017,
+      "max_accuracy": 0.9772727272727273,
+      "pooled_macro_f1": 0.9313190628384785,
+      "seconds": 11.65862709999783
+    }
+  ]
+}

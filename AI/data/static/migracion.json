@@ -1,23 +1,9 @@
 {
   "archivos": [
-    "DanielScott_20251016_101804.csv",
-    "JorgeCasa_20251016_013801.csv",
-    "JorgePaz_20251015_175353.csv",
-    "JorgeRivera_20251016_083553.csv",
-    "KarlaBueso_20251016_004404.csv",
-    "LaylaPereira_20251015_173959.csv",
-    "LuisAguilar_20251016_152255.csv",
-    "MariaRivera_20251015_172632.csv",
-    "MariaSauceda_20251016_081543.csv",
-    "MariCasa_20251016_012830.csv",
-    "mmmmm_20251016_155337.csv",
-    "Osmil_20251016_015600.csv",
-    "SamuealCruz_20251016_104239.csv",
-    "Valery_20251016_120812.csv",
-    "WilliamCole_20251015_142435.csv",
-    "desconocido_numeros_numeros.csv"
+    "desconocido_dias.csv",
+    "desconocido_dinamicos.csv"
   ],
-  "fingerprint": "d78e9a0716e112c5ed8a934416cbe1ab79aa858bfef3e663b9038d43cd854d82",
+  "fingerprint": "9ee94a08ff35b766cf7abd70c7feb9dd1e36da72a52f1fc9613014090c2735c9",
   "fuentes": [
     {
       "source": "entrenamiento_personalizado\\DanielScott_20251016_101804",
@@ -122,6 +108,26 @@
       "rows_in": 10684,
       "rows_out": 10684,
       "rejected": {}
+    },
+    {
+      "source": "dias",
+      "rows_in": 147,
+      "rows_out": 147,
+      "rejected": {}
+    },
+    {
+      "source": "dinamicos",
+      "rows_in": 91,
+      "rows_out": 91,
+      "rejected": {}
+    },
+    {
+      "source": "meses",
+      "rows_in": 0,
+      "rows_out": 0,
+      "rejected": {
+        "carpeta en cuarentena": -1
+      }
     }
   ]
 }

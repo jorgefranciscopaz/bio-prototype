@@ -3,7 +3,8 @@ import pandas as pd
 import pytest
 
 from senas.domain.errors import DatasetError
-from senas.infrastructure.vision.mediapipe_adapter import hands_from_results, split_by_handedness
+from senas.domain.landmarks import split_by_handedness
+from senas.infrastructure.vision.mediapipe_adapter import hands_from_results
 from senas.ml import datasets as D
 from senas.ml.migration import MigrationReport, migrate_session_dir, parse_session_dir
 

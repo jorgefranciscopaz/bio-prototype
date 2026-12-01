@@ -34,6 +34,30 @@ def classification_metrics(y_true, y_pred, classes) -> dict:
     }
 
 
+def stratified_kfold(model_factory: Callable, X, y, k: int = 5, seed: int = 42, log: Callable | None = None) -> dict:
+    """K-fold estratificado aleatorio. SOLO para datos sin usuario identificado: al no
+    separar por persona, sobreestima la precisión real (auditoría M3)."""
+    rng = np.random.default_rng(seed)
+    fold = np.empty(len(y), dtype=int)
+    for c in np.unique(y):
+        idx = rng.permutation(np.flatnonzero(y == c))
+        fold[idx] = np.arange(len(idx)) % k
+    accs, all_true, all_pred = [], [], []
+    t0 = time.perf_counter()
+    for f in range(k):
+        test = fold == f
+        pred = np.asarray(model_factory().fit(X[~test], y[~test], None).predict(X[test])).astype(str)
+        accs.append(float(np.mean(pred == y[test])))
+        all_true.append(y[test]); all_pred.append(pred)
+        if log:
+            log(f"  fold {f}  acc={accs[-1]:.3f}")
+    pooled = classification_metrics(np.concatenate(all_true), np.concatenate(all_pred), sorted(set(y.tolist())))
+    return {"protocol": f"stratified-{k}-fold (sin separación por usuario: optimista)",
+            "mean_accuracy": float(np.mean(accs)), "std_accuracy": float(np.std(accs)),
+            "min_accuracy": float(np.min(accs)), "max_accuracy": float(np.max(accs)),
+            "pooled_macro_f1": pooled["macro_f1"], "pooled": pooled, "seconds": time.perf_counter() - t0}
+
+
 def leave_one_group_out(model_factory: Callable, X, y, groups, log: Callable | None = None) -> dict:
     """Entrena con todos los grupos menos uno y evalúa en el excluido, para cada grupo.
 

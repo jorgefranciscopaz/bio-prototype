@@ -1,0 +1,114 @@
+{
+  "format_version": 1,
+  "model_type": "mlp",
+  "task": "static",
+  "created_at": "2026-12-01T08:15:28+00:00",
+  "layer_sizes": [
+    63,
+    128,
+    64,
+    24
+  ],
+  "classes": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y"
+  ],
+  "feature_version": "hand-norm-v1",
+  "input_dim": 63,
+  "train_config": {
+    "hidden": [
+      128,
+      64
+    ],
+    "dropout": 0.2,
+    "weight_decay": 0.0001,
+    "optimizer": "adam",
+    "lr": 0.001,
+    "batch_size": 128,
+    "max_epochs": 100,
+    "patience": 10,
+    "seed": 42
+  },
+  "best_epoch": 3,
+  "metrics": {
+    "internal_validation": "un usuario completo retenido para la parada temprana",
+    "val_accuracy": 0.93,
+    "val_loss": 0.183253958288668,
+    "epochs_run": 14,
+    "train_seconds": 54.1,
+    "louo": [
+      {
+        "model": "mlp",
+        "feature_version": "hand-norm-v1",
+        "mean_accuracy": 0.843619162640902,
+        "min_accuracy": 0.5004166666666666,
+        "max_accuracy": 0.9756944444444444,
+        "pooled_macro_f1": 0.8366401471581207
+      },
+      {
+        "model": "mlp",
+        "feature_version": "hand-raw-v1",
+        "mean_accuracy": 0.8297767530376227,
+        "min_accuracy": 0.4897222222222222,
+        "max_accuracy": 0.9673611111111111,
+        "pooled_macro_f1": 0.8265319750194079
+      }
+    ]
+  },
+  "dataset": {
+    "samples": 97100,
+    "features": 63,
+    "users": 15,
+    "sessions": 15,
+    "classes": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V",
+      "W",
+      "X",
+      "Y"
+    ],
+    "fingerprint": "a21d4f91691f86ca9c9ee833431a287d1b6089e26d971a2c884ce4a0c2dd5c2e"
+  },
+  "numpy_version": "1.26.4"
+}

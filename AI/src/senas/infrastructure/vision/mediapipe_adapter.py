@@ -41,12 +41,6 @@ def torso_from_results(results) -> np.ndarray | None:
     return landmarks_to_array(results.pose_landmarks, TORSO_POSE_IDXS)
 
 
-def split_by_handedness(hands: list[HandObservation]):
-    """Primera mano 'Left' y primera 'Right' (o None), como hacía el recolector dinámico."""
-    left = next((h for h in hands if h.handedness == "Left"), None)
-    right = next((h for h in hands if h.handedness == "Right"), None)
-    return left, right
-
 
 class HandTracker:
     """Envoltorio de ``mp.solutions.hands.Hands`` con el preprocesado de imagen unificado.

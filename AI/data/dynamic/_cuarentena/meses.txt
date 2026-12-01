@@ -1,0 +1,3 @@
+Origen: C:\Users\jorge\OneDrive\Desktop\Repositorios_Locales\bio-prototype\AI\data\meses
+Motivo: JUNIO.csv: 5670 features por secuencia (se esperaban 6480)
+El original se conserva sin cambios.

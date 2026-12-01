@@ -34,3 +34,10 @@ class HandObservation:
     def index_tip_px(self, width: int, height: int) -> tuple[int, int]:
         tip = self.points[INDEX_TIP]
         return int(tip[0] * width), int(tip[1] * height)
+
+
+def split_by_handedness(hands: list[HandObservation]):
+    """Primera mano 'Left' y primera 'Right' (o None), como hacía el recolector dinámico."""
+    left = next((h for h in hands if h.handedness == "Left"), None)
+    right = next((h for h in hands if h.handedness == "Right"), None)
+    return left, right
